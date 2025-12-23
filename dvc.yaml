@@ -1,0 +1,12 @@
+stages:
+  download:
+    cmd: python download.py
+    deps:
+      - download.py
+      - params.yaml
+    params:
+      - download.species
+      - download.per_species
+      - download.output_dir
+    outs:
+      - data/raw

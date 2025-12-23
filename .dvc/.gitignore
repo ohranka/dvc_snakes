@@ -1,3 +1,30 @@
 /config.local
 /tmp
 /cache
+# Данные
+data/
+!.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Логи
+*.log
+logs/
+
+# DVC
+.dvc/tmp
+.dvc/cache

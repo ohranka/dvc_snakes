@@ -1,0 +1,112 @@
+schema: '2.0'
+stages:
+  download:
+    cmd: python download.py
+    deps:
+    - path: download.py
+      hash: md5
+      md5: 556077d8e59d9c0ee0759d334f4b8e60
+      size: 11214
+    - path: params.yaml
+      hash: md5
+      md5: 4e1d4a3e022f8dcb951bdc5f086b7faf
+      size: 897
+    params:
+      params.yaml:
+        download.output_dir: data/raw
+        download.per_species: 200
+        download.species:
+        - Pantherophis guttatus
+        - Python regius
+        - Naja naja
+        - Boa constrictor
+        - Crotalus atrox
+    outs:
+    - path: data/raw
+      hash: md5
+      md5: 8ebde8e6fc4c8236689c923ef06be70e.dir
+      size: 146223106
+      nfiles: 894
+  stats:
+    cmd: python src/stats.py
+    deps:
+    - path: data/raw/metadata.json
+      hash: md5
+      md5: cc865ccd54f7695cf448f814ea7bdf65
+      size: 95986
+    - path: src/stats.py
+      hash: md5
+      md5: 982aa26c3fcb9f7879898756d6d2f7fe
+      size: 1144
+    outs:
+    - path: reports/stats.txt
+      hash: md5
+      md5: 1b6bbf402028fcf48606e2658a64d739
+      size: 220
+  preprocess:
+    cmd: python src/preprocess.py
+    deps:
+    - path: data/raw
+      hash: md5
+      md5: 8ebde8e6fc4c8236689c923ef06be70e.dir
+      size: 146223106
+      nfiles: 894
+    - path: params.yaml
+      hash: md5
+      md5: 4e1d4a3e022f8dcb951bdc5f086b7faf
+      size: 897
+    - path: src/preprocess.py
+      hash: md5
+      md5: 5adfe1581b5c8e91211d1400faa0da96
+      size: 4263
+    outs:
+    - path: data/splits
+      hash: md5
+      md5: d559b018e875ab1064b25668fba40074.dir
+      size: 64955
+      nfiles: 1
+  train:
+    cmd: python src/train.py
+    deps:
+    - path: data/splits
+      hash: md5
+      md5: d559b018e875ab1064b25668fba40074.dir
+      size: 64955
+      nfiles: 1
+    - path: params.yaml
+      hash: md5
+      md5: 4e1d4a3e022f8dcb951bdc5f086b7faf
+      size: 897
+    - path: src/train.py
+      hash: md5
+      md5: f9dbffdcecd3b00f9860ce486ad37300
+      size: 12166
+    outs:
+    - path: models
+      hash: md5
+      md5: 23ed0a56b1d6a1eb8d25edaf4f688a9a.dir
+      size: 179073945
+      nfiles: 3
+  evaluate:
+    cmd: python src/evaluate.py
+    deps:
+    - path: data/splits
+      hash: md5
+      md5: d559b018e875ab1064b25668fba40074.dir
+      size: 64955
+      nfiles: 1
+    - path: models
+      hash: md5
+      md5: 23ed0a56b1d6a1eb8d25edaf4f688a9a.dir
+      size: 179073945
+      nfiles: 3
+    - path: src/evaluate.py
+      hash: md5
+      md5: adb3eb041c165780bfbdff0ad1b2d1db
+      size: 11050
+    outs:
+    - path: reports
+      hash: md5
+      md5: 5ce35aae67feab0e875665bc74742a82.dir
+      size: 61382
+      nfiles: 3

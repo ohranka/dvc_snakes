@@ -1,20 +1,40 @@
 download:
-  # Виды змей для загрузки
+  # Виды змей
   species:
-    - "Pantherophis guttatus"      # Кукурузная змея
-    - "Python regius"              # Королевский питон
-    - "Naja naja"                  # Индийская кобра
-    - "Boa constrictor"            # Обыкновенный удав
-    - "Crotalus atrox"             # Техасский гремучник
-  
+    - "Pantherophis guttatus"
+    - "Python regius"
+    - "Naja naja"
+    - "Boa constrictor"
+    - "Crotalus atrox"
+
   # Настройки загрузки
-  per_species: 100
-  image_size: "medium"             # small, medium, large, original
-  quality_grade: "research"        # research, needs_id, casual
+  per_species: 200
+  image_size: "medium"
+  quality_grade: "research"
   license: "cc-by,cc-by-sa,cc-by-nc,cc-by-nc-sa,cc0"
   output_dir: "data/raw"
-  
-  # Настройки API
   api_endpoint: "https://api.inaturalist.org/v1/observations"
   max_retries: 3
-  delay_between_requests: 0.5      # секунды
+  delay_between_requests: 0.5
+
+preprocess:
+  image_size: [224, 224]
+  augmentations: true
+  train_split: 0.7
+  val_split: 0.15
+  test_split: 0.15
+  output_dir: "data/processed"
+
+train:
+  model_name: "resnet18"
+  pretrained: true
+  num_epochs: 10
+  batch_size: 32
+  learning_rate: 0.001
+  num_classes: 5
+  device: "cuda"
+  output_dir: "models"
+
+evaluate:
+  metrics: ["accuracy", "precision", "recall", "f1"]
+  output_dir: "reports"

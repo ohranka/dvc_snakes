@@ -10,3 +10,30 @@ stages:
       - download.output_dir
     outs:
       - data/raw
+
+  preprocess:
+    cmd: python src/preprocess.py
+    deps:
+      - src/preprocess.py
+      - params.yaml
+      - data/raw
+    outs:
+      - data/splits
+
+  train:
+    cmd: python src/train.py
+    deps:
+      - src/train.py
+      - params.yaml
+      - data/splits
+    outs:
+      - models
+
+  evaluate:
+    cmd: python src/evaluate.py
+    deps:
+      - src/evaluate.py
+      - models
+      - data/splits
+    outs:
+      - reports

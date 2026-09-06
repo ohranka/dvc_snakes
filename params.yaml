@@ -1,5 +1,4 @@
 download:
-  # Виды змей
   species:
     - "Pantherophis guttatus"
     - "Python regius"
@@ -7,8 +6,7 @@ download:
     - "Boa constrictor"
     - "Crotalus atrox"
 
-  # Настройки загрузки
-  per_species: 200
+  per_species: 400
   image_size: "medium"
   quality_grade: "research"
   license: "cc-by,cc-by-sa,cc-by-nc,cc-by-nc-sa,cc0"
